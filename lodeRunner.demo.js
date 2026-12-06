@@ -239,6 +239,49 @@ function updatePlayerDemoData(playData, demoDataInfo)
 		cId: "Unknown",
 		ip: "updating"
 	};
+	savePlayerDemoData(playData);
+}
+
+//=========================================
+// demo data storage on this machine
+//=========================================
+function getPlayerDemoStoreKey(playData)
+{
+	return STORAGE_PLAYER_DEMO + playData;
+}
+
+function loadSavedPlayerDemoData(playData)
+{
+	var jsonTxt, demoList;
+	
+	if(playData == PLAY_DATA_USERDEF) return;
+	jsonTxt = getStorage(getPlayerDemoStoreKey(playData));
+	if(jsonTxt == null || jsonTxt == "") return;
+	
+	try {
+		demoList = JSON.parse(jsonTxt);
+	} catch(e) {
+		error("loadSavedPlayerDemoData", e);
+		return;
+	}
+	if(!(demoList instanceof Array)) return;
+	
+	for(var i = 0; i < demoList.length; i++) {
+		if(typeof playerDemoData[demoList[i].level-1] == "undefined")
+			playerDemoData[demoList[i].level-1] = demoList[i];
+	}
+}
+
+function savePlayerDemoData(playData)
+{
+	var demoList = [];
+	
+	if(playData == PLAY_DATA_USERDEF) return;
+	for(var i = 0; i < playerDemoData.length; i++) {
+		if(typeof playerDemoData[i] != "undefined") demoList.push(playerDemoData[i]);
+	}
+	if(demoList.length > 0)
+		setStorage(getPlayerDemoStoreKey(playData), JSON.stringify(demoList));
 }
 
 //======================

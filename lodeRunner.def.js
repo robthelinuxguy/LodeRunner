@@ -175,6 +175,7 @@ var STORAGE_CLASSIC_INFO = "loderunner_classicInfo";
 var STORAGE_MODERN_INFO = "loderunner_modernInfo";
 
 var STORAGE_DEMO_INFO = "loderunner_demoInfo";
+var STORAGE_PLAYER_DEMO = "loderunner_playerDemo_"; // recorded demos (per playData)
 
 var STORAGE_FIRST_PLAY  = "loderunner_firstRun";
 

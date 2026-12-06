@@ -274,10 +274,23 @@ function getDemoData(playData)
 	case 5:
 		if(	typeof wfastDemoData5 !== "undefined" ) wDemoData = wfastDemoData5;
 		break;
+	case 6:
+		if(	typeof wfastDemoData6 !== "undefined" ) wDemoData = wfastDemoData6;
+		break;
+	case 7:
+		if(	typeof wfastDemoData7 !== "undefined" ) wDemoData = wfastDemoData7;
+		break;
+	case 8:
+		if(	typeof wfastDemoData8 !== "undefined" ) wDemoData = wfastDemoData8;
+		break;
+	case 9:
+		if(	typeof wfastDemoData9 !== "undefined" ) wDemoData = wfastDemoData9;
+		break;
 	}
 	for(var i = 0; i < wDemoData.length; i++) { //temp
 		playerDemoData[wDemoData[i].level-1] = wDemoData[i]; 
 	}
+	loadSavedPlayerDemoData(playData); // demos recorded on this machine
 }
 
 //===========================================================================
